@@ -1,0 +1,21 @@
+
+{
+  "manifest_version": 3,
+  "name": "News Framing Analyzer",
+  "version": "0.0.1",
+  "description": "Analyze clickbait, framing and info density.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "action": {
+    "default_popup": "dist/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"]
+    }
+  ]
+}
